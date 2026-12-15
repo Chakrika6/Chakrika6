@@ -1,97 +1,32 @@
-name: Interactive Profile CLI & Daily Neofetch Sync
+name: Sync Daily Neofetch GitHub Stats
 
 on:
-  issues:
-    types: [opened]
   schedule:
     - cron: "0 2 * * *"
   workflow_dispatch:
-    inputs:
-      project:
-        description: "Project ID to inspect (mirror-canvas, synaptic, radar, ajay-vani, kabadiwala, kisaan-mitra)"
-        required: false
-        default: "mirror-canvas"
 
 permissions:
   contents: write
-  issues: write
-
-concurrency:
-  group: profile-readme-cli
-  cancel-in-progress: false
 
 jobs:
-  update-terminal:
-    if: >-
-      github.event_name != 'issues' ||
-      startsWith(github.event.issue.title, 'cli:inspect:')
+  sync-neofetch:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
 
-      - name: Process interactive CLI command (if triggered via README button)
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_USER: ${{ github.event.issue.user.login }}
-          DISPATCH_PROJ: ${{ github.event.inputs.project }}
-        run: |
-          python3 - <<'PY'
-          import json, os
-
-          path = "data/projects.json"
-          with open(path, "r", encoding="utf-8") as f:
-              state = json.load(f)
-
-          event = os.environ.get("EVENT_NAME", "")
-          target = None
-          actor = None
-
-          if event == "issues":
-              title = os.environ.get("ISSUE_TITLE", "").strip()
-              parts = title.split(":")
-              if len(parts) >= 3 and parts[0] == "cli" and parts[1] == "inspect":
-                  target = parts[2].strip().lower()
-                  actor = os.environ.get("ISSUE_USER", "visitor")
-          elif event == "workflow_dispatch":
-              target = (os.environ.get("DISPATCH_PROJ") or "").strip().lower()
-              actor = os.environ.get("GITHUB_ACTOR", "Chakrika6")
-
-          if target and target in state["projects"]:
-              state["activeProject"] = target
-              state["lastTriggeredBy"] = actor or "visitor"
-              state["totalCommandsRun"] = int(state.get("totalCommandsRun", 1)) + 1
-              with open(path, "w", encoding="utf-8") as f:
-                  json.dump(state, f, indent=2)
-              print(f"Updated activeProject -> {target} (triggered by @{actor})")
-          else:
-              print("Scheduled stats sync (keeping current activeProject).")
-          PY
-
-      - name: Regenerate Neofetch SVGs, CLI SVGs, and README.md
+      - name: Regenerate Dark & Light Neofetch SVGs with live GitHub stats
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_profile.py
 
-      - name: Commit and push updated terminal SVGs & README
+      - name: Commit updated SVGs if stats changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/projects.json data/stats_cache.json assets/*.svg README.md || true
+          git add data/stats_cache.json assets/neofetch_dark.svg assets/neofetch_light.svg README.md || true
           if ! git diff --cached --quiet; then
-            git commit -m "terminal: render interactive CLI state & sync neofetch stats [skip ci]"
+            git commit -m "chore(stats): sync daily neofetch stats [skip ci]"
             git push
           fi
-
-      - name: Reply to visitor & auto-close CLI command issue
-        if: github.event_name == 'issues'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_NUM: ${{ github.event.issue.number }}
-          ISSUE_USER: ${{ github.event.issue.user.login }}
-          REPO: ${{ github.repository }}
-        run: |
-          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "✅ **Command executed, @${ISSUE_USER}!** The live terminal on [github.com/${REPO%/*}](https://github.com/${REPO%/*}) has been updated with your selection. Closing this command dispatch ticket automatically."
-          gh issue close "$ISSUE_NUM" --repo "$REPO"
