@@ -1,0 +1,90 @@
+{
+  "activeProject": "mirror-canvas",
+  "lastTriggeredBy": "Chakrika6",
+  "totalCommandsRun": 1,
+  "projects": {
+    "mirror-canvas": {
+      "id": "mirror-canvas",
+      "cmd": "$ inspect --project mirror-canvas",
+      "name": "MirrorCanvas — Spatial Multi-Tab AI Cockpit",
+      "year": "2026",
+      "tag": "Chrome MV3 • CDP • Two-Agent Gemini Engine",
+      "repo": "https://github.com/Sanjana186/MirrorCanvas-",
+      "stack": ["Chrome MV3", "DevTools Protocol", "Node.js", "Gemini API", "ElevenLabs"],
+      "highlights": [
+        "Streams & tele-operates up to 10 live browser tabs side-by-side on one spatial canvas via raw CDP screencast + 1:1 input.",
+        "Two-Agent recall/precision pipeline catches cross-tab conflicts (e.g. flight-hotel city/time mismatches & 3-way invoice diffs) with verbatim quotes.",
+        "Opt-in local Safe-Folder Vault for privacy-redacted PDF/ID autofill — never touches passwords, OTPs, or payment gates."
+      ]
+    },
+    "synaptic": {
+      "id": "synaptic",
+      "cmd": "$ inspect --project synaptic",
+      "name": "Synaptic — Smart Behavioral Re-Engagement Engine",
+      "year": "2026",
+      "tag": "Finalist • Fidelity Investments Hackathon 2026",
+      "repo": "https://github.com/tanishksinha/Fidelity_CodeVerse",
+      "stack": ["Next.js", "FastAPI", "PostgreSQL", "Supabase", "WebSockets", "Docker"],
+      "highlights": [
+        "Real-time behavioral analytics platform detecting user friction, abandonment risk, and churn across KYC & financial onboarding.",
+        "Cross-site Ghost SDK captures live micro-interactions and triggers Gemini-powered personalized nudges across web, WhatsApp, and email.",
+        "Live WebSocket + Supabase telemetry dashboard tracking active user journeys, risk scores, and intervention conversion."
+      ]
+    },
+    "radar": {
+      "id": "radar",
+      "cmd": "$ inspect --project radar",
+      "name": "RADAR — Autonomous Research Intelligence Agent",
+      "year": "2026",
+      "tag": "Samsung PRISM 2026 • Autonomous R&D Pipeline",
+      "repo": "https://github.com/Chakrika6",
+      "stack": ["Node.js", "Express", "MongoDB", "Sentence-Transformers", "KMeans", "Gemini API"],
+      "highlights": [
+        "Daily cron intelligence pipeline ingesting new papers from ArXiv and Semantic Scholar for emerging tech surveillance.",
+        "Embeds abstracts with sentence-transformers (cosine similarity) and clusters emerging research fronts via KMeans.",
+        "Classifies papers as strategic threats or opportunities with Gemini and auto-opens GitHub Issues, AI Pull Requests, and Telegram alerts."
+      ]
+    },
+    "ajay-vani": {
+      "id": "ajay-vani",
+      "cmd": "$ inspect --project ajay-vani",
+      "name": "Ajay-Vani — Multilingual Voice Governance & IVR Portal",
+      "year": "2026",
+      "tag": "Civic Tech • Twilio Voice IVR • Bhashini / WebSpeech",
+      "repo": "https://github.com/TarunSuryaNarayanan/Ajay-Vani",
+      "stack": ["React", "TypeScript", "Node.js", "Twilio Voice", "Bhashini ASR", "Tailwind"],
+      "highlights": [
+        "Voice-first citizen portal & Twilio Programmable Voice IVR enabling multilingual grievance filing and PMKVY skill-center discovery.",
+        "Hybrid Bhashini + Web Speech ASR fallback pipeline for low-connectivity regional language voice interaction.",
+        "District-demand heatmaps, micro-finance guidance flows, and automated SMS/WhatsApp lifecycle notifications."
+      ]
+    },
+    "kabadiwala": {
+      "id": "kabadiwala",
+      "cmd": "$ inspect --project kabadiwala",
+      "name": "Kabadiwala Connect — Milk-Run Recycling Logistics",
+      "year": "2026",
+      "tag": "SIH 2026 • Geohash Pooling • Recycler Dashboard",
+      "repo": "https://github.com/shrutiraina21/sih2026_kabadiwala",
+      "stack": ["React", "Node.js", "Express", "Geohash Clustering", "YOLOv8 / TFLite", "PWA"],
+      "highlights": [
+        "Full-stack Recycler Dashboard & Milk-Run batch pooling engine clustering neighborhood scrap pickups via geohash proximity.",
+        "Offline-first Hindi voice-assisted Collector Lite PWA paired with on-device scrap classification & mass-balance verification.",
+        "5-layer anti-fraud ledger tracking material weights from doorstep collection through dealer aggregation to recycler intake."
+      ]
+    },
+    "kisaan-mitra": {
+      "id": "kisaan-mitra",
+      "cmd": "$ inspect --project kisaan-mitra",
+      "name": "Kisaan Mitra — Multi-Agent AI Farming Assistant",
+      "year": "2025",
+      "tag": "Google ADK • Multi-Agent Orchestration",
+      "repo": "https://github.com/Chakrika6",
+      "stack": ["Python", "Google ADK", "Gemini API", "Multi-Agent Routing"],
+      "highlights": [
+        "Orchestrator agent built on Google ADK routing farmer queries across specialized Crop Advisory, Market Intelligence, and Weather agents.",
+        "Synthesizes multi-agent outputs into single, actionable natural-language guidance tailored for low-digital-literacy rural users."
+      ]
+    }
+  }
+}
