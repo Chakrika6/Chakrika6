@@ -132,16 +132,16 @@ def dot_row(y, key, val, pal, x_left=440, x_right=954, est_cw=7.3):
 
 def build_neofetch_svg(all_dots, stats, theme="dark"):
     if theme == "dark":
-        # Transparent canvas blends seamlessly into GitHub Dark (#0d1117), Dark Dimmed (#22272e), and Dark High Contrast (#010409)
         pal = {
-            "border": "#8b949e",
-            "border_op": "0.28",
-            "bar_bg": "#8b949e",
-            "bar_op": "0.10",
+            "bg": "#0d1117",
+            "border": "#30363d",
+            "border_op": "1",
+            "bar_bg": "#161b22",
+            "bar_op": "1",
             "accent": "#58a6ff",
             "key": "#ffa657",
-            "dots": "#8b949e",
-            "dots_op": "0.32",
+            "dots": "#484f58",
+            "dots_op": "0.85",
             "val": "#e6edf3",
             "sec": "#79c0ff",
             "green": "#3fb950",
@@ -150,16 +150,16 @@ def build_neofetch_svg(all_dots, stats, theme="dark"):
         }
         theme_dots = all_dots["dark"]
     else:
-        # Transparent canvas blends seamlessly into GitHub Light (#ffffff), Light High Contrast, and Light Colorblind
         pal = {
-            "border": "#57606a",
-            "border_op": "0.28",
-            "bar_bg": "#57606a",
-            "bar_op": "0.08",
+            "bg": "#ffffff",
+            "border": "#d0d7de",
+            "border_op": "1",
+            "bar_bg": "#f6f8fa",
+            "bar_op": "1",
             "accent": "#0969da",
             "key": "#bc4c00",
-            "dots": "#57606a",
-            "dots_op": "0.30",
+            "dots": "#afb8c1",
+            "dots_op": "0.90",
             "val": "#1f2328",
             "sec": "#0550ae",
             "green": "#1a7f37",
@@ -250,7 +250,7 @@ def build_neofetch_svg(all_dots, stats, theme="dark"):
       font-size: 12px;
     }}
   </style>
-  <rect x="1" y="1" width="978" height="492" rx="10" fill="none" stroke="{pal["border"]}" stroke-opacity="{pal["border_op"]}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="978" height="492" rx="10" fill="{pal["bg"]}" stroke="{pal["border"]}" stroke-opacity="{pal["border_op"]}" stroke-width="1.5"/>
   <path d="M 1 11 A 10 10 0 0 1 11 1 L 969 1 A 10 10 0 0 1 979 11 L 979 32 L 1 32 Z" fill="{pal["bar_bg"]}" fill-opacity="{pal["bar_op"]}"/>
   <line x1="1" y1="32" x2="979" y2="32" stroke="{pal["border"]}" stroke-opacity="{pal["border_op"]}" stroke-width="1"/>
   <circle cx="18" cy="16.5" r="5" fill="#f85149"/>
@@ -270,13 +270,12 @@ def build_neofetch_svg(all_dots, stats, theme="dark"):
 
 
 def build_readme():
+    # Using #gh-dark-mode-only and #gh-light-mode-only hooks directly into GitHub's [data-color-mode] attribute,
+    # so it switches cleanly even when GitHub's theme is toggled manually independently of the OS system theme!
     return """<div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/neofetch_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/neofetch_light.svg">
-  <img alt="T. Chakrika Neofetch Profile" src="assets/neofetch_dark.svg" width="100%">
-</picture>
+![T. Chakrika Neofetch Profile](assets/neofetch_dark.svg#gh-dark-mode-only)
+![T. Chakrika Neofetch Profile](assets/neofetch_light.svg#gh-light-mode-only)
 
 </div>
 """

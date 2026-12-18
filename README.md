@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/neofetch_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/neofetch_light.svg">
-  <img alt="T. Chakrika Neofetch Profile" src="assets/neofetch_dark.svg" width="100%">
-</picture>
+![T. Chakrika Neofetch Profile](assets/neofetch_dark.svg#gh-dark-mode-only)
+![T. Chakrika Neofetch Profile](assets/neofetch_light.svg#gh-light-mode-only)
 
 </div>
